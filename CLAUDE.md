@@ -73,3 +73,7 @@ When adding a state, implement `IState`, add `IChildState<TParent>` if it has a 
 - `.github/workflows/pr-checks.yml` checks the PR title against the types and scopes in `.claude/asp-pr.md` and sets the `type:*`, `area:*` and `breaking-change` labels. Keep the two lists in sync.
 - `.github/workflows/release.yml` publishes a release from a pushed `v*` tag or a manual run on `main`. It runs all of `tests.yml` first, with the Unity tests required, then checks the version files (`scripts/check-version.mjs`) and that the committed generator DLL matches a fresh Release build, then pushes the `upm`/`upm-preview` branch and both tags in one atomic push. Change the version only with `scripts/set-version.sh <version>`: it sets `package.json` and moves the `[Unreleased]` notes into the version's section. `/asp-hsm-release <version>` runs the whole release.
 - `.github/dependabot.yml` updates GitHub Actions weekly. NuGet stays manual: Roslyn versions are pinned to what Unity ships.
+
+## Pull requests
+
+Follow the Codex review procedure in [AGENTS.md](AGENTS.md#codex-review-before-merge) before merging any PR.
